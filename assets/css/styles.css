@@ -1,0 +1,47 @@
+.tag-header {
+    font-family: 'Courier New', monospace;
+    color: #0d6efd;
+}
+
+.required {
+    color: #dc3545;
+}
+
+.submit-btn {
+    position: relative;
+    min-height: 48px;
+}
+
+.btn-loader {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.result-card,
+.error-card {
+    transition: all 0.3s ease;
+}
+
+.result-card:hover,
+.error-card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.cache-indicator {
+    font-size: 0.875rem;
+}
