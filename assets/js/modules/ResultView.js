@@ -125,7 +125,7 @@ export class ResultView {
     } else {
       submitBtn.disabled = false;
       submitBtn.classList.remove("loading");
-      btnText.textContent = "Count Elements";
+      btnText.textContent = "(ɔ◔‿◔)ɔ";
       btnLoader.style.display = "none";
     }
   }

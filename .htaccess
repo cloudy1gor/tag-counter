@@ -2,24 +2,24 @@
 
 # Enable rewrite engine
 RewriteEngine On
+RewriteBase /
 
 # Security headers
-Header always set X-Content-Type-Options nosniff
-Header always set X-Frame-Options DENY
-Header always set X-XSS-Protection "1; mode=block"
-Header always set Referrer-Policy "strict-origin-when-cross-origin"
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
 
 # Prevent access to sensitive files
-<FilesMatch "\.(sql|log|md|txt)$">
+<FilesMatch "\.(sql|log|md|txt|env)$">
     Order allow,deny
     Deny from all
 </FilesMatch>
 
 # Prevent access to sensitive directories
-<FilesMatch "^(config|classes|logs|test)/.*">
-    Order allow,deny
-    Deny from all
-</FilesMatch>
+RewriteRule ^(config|classes|logs|test|dump)/ - [F]
 
 # Enable compression
 <IfModule mod_deflate.c>
@@ -46,3 +46,24 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
     ExpiresByType image/gif "access plus 1 month"
     ExpiresByType image/svg+xml "access plus 1 month"
 </IfModule>
+
+<LimitExcept GET POST OPTIONS>
+    Order allow,deny
+    Allow from all
+</LimitExcept>
+
+# SPA routing - redirect all requests to index.html except API and static files
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ [NC]
+RewriteRule ^(.*)$ index.html [L,QSA]
+
+# API routing
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} ^/api/
+RewriteRule ^api/(.*)$ api/$1 [L,QSA]
+
+# Allow access to static files
+RewriteRule \.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ - [L]

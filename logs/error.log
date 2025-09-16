@@ -1,0 +1,9 @@
+[2025-09-16 20:38:27] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.20.0.1","payload":null}
+[2025-09-16 20:38:45] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.20.0.1","payload":null}
+[2025-09-16 20:38:49] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.20.0.1","payload":null}
+[2025-09-16 20:44:29] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.21.0.1","payload":null}
+[2025-09-16 20:58:16] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.23.0.1","payload":null}
+[2025-09-16 21:04:58] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.24.0.1","payload":null}
+[2025-09-16 21:05:13] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.24.0.1","payload":null}
+[2025-09-16 21:06:42] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.24.0.1","payload":null}
+[2025-09-16 21:06:43] Error: Database error: SQLSTATE[HY000] [2002] No such file or directory | Context: {"ip":"172.24.0.1","payload":null}
