@@ -1,13 +1,29 @@
 # Tag Counter
-A web application that analyzes HTML tags from any web page. Simply paste a URL, specify an HTML tag, and get instant tag count analysis.
+A web application that analyzes HTML tags from web page. Simply paste a URL, specify an HTML tag, and get instant tag count analysis.
+## How to Run local
 
-## Features
-URL Analysis: Enter any website URL to analyze its HTML structure
+1. Make sure Docker is installed on your machine.  
+2. Open a terminal in the project root directory.  
+3. Build and start the containers:
 
-Tag Counting: Count occurrences of specific HTML tags (div, img, p, a, etc.)
+```bash
+docker-compose up --build
+```
 
-Statistics: View general statistics about tag usage
+## Project URL
 
-Caching: Results are cached for better performance on repeated requests
+The project is running at: [q682470h.beget.tech](http://q682470h.beget.tech)
 
-Responsive Design: Works on desktop and mobile devices
+## Time Tracking
+
+The total time spent on this project was approximately **1.5 days**.  
+The breakdown is as follows:
+
+- **Planning:** 0.8 hours  
+- **Development of each part:** 10 hours  
+  - Frontend: 3.2 hours  
+  - Backend: 6 hours  
+- **Testing:** 0.8 hours  
+- **Deployment with Docker & hosting:** 4 hours
+
+![](./screenshot.png)

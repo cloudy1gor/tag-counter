@@ -45,6 +45,8 @@ class Database {
      * Private constructor to prevent multiple instances
      */
     private function __construct() {
+        $this->detectEnvironment();
+        
         $dsn = sprintf(
             'mysql:host=%s;dbname=%s;charset=%s',
             $this->host,
@@ -64,6 +66,53 @@ class Database {
             // Throw a new exception with code casted as integer
             throw new PDOException($e->getMessage(), (int)$e->getCode());
         }
+    }
+
+    /**
+     * Detect environment and adjust database settings accordingly
+     */
+    private function detectEnvironment() {
+        // Check if we're running in Docker environment
+        if (getenv('DOCKER_ENV') || file_exists('/.dockerenv') || gethostname() === 'mysql') {
+            $this->host = 'mysql';
+            $this->username = 'tag_user';
+            $this->password = 'tag_password';
+            $this->database = 'tag_counter';
+            $this->charset = 'utf8mb4';
+            return;
+        }
+
+        // Check for environment variables (Docker Compose)
+        if (getenv('DB_HOST')) {
+            $this->host = getenv('DB_HOST');
+        }
+        if (getenv('DB_USER')) {
+            $this->username = getenv('DB_USER');
+        }
+        if (getenv('DB_PASS')) {
+            $this->password = getenv('DB_PASS');
+        }
+        if (getenv('DB_NAME')) {
+            $this->database = getenv('DB_NAME');
+        }
+
+        // Additional Docker detection methods
+        if ($this->isDockerEnvironment()) {
+            $this->host = 'mysql';
+            $this->username = 'tag_user';
+            $this->password = 'tag_password';
+        }
+    }
+
+    /**
+     * Check if running in Docker environment
+     */
+    private function isDockerEnvironment(): bool {
+        // Multiple methods to detect Docker
+        return file_exists('/.dockerenv') ||
+               gethostname() === 'mysql' ||
+               getenv('DOCKER_CONTAINER') ||
+               file_exists('/proc/1/cgroup') && strpos(file_get_contents('/proc/1/cgroup'), 'docker') !== false;
     }
 
     /**
@@ -96,4 +145,19 @@ class Database {
      * Prevent unserialization of this singleton
      */
     public function __wakeup() {}
+
+    /**
+     * Debug method to get current configuration
+     */
+    public static function getConfig(): array {
+        $instance = self::getInstance();
+        return [
+            'host' => $instance->host,
+            'database' => $instance->database,
+            'username' => $instance->username,
+            'password' => $instance->password,
+            'charset' => $instance->charset,
+            'environment' => $instance->isDockerEnvironment() ? 'docker' : 'local'
+        ];
+    }
 }
